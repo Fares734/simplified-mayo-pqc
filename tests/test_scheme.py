@@ -128,13 +128,27 @@ _K3_COEFFICIENTS = (
     (9, 14, 10, 4, 3, 8),
     (14, 9, 4, 10, 8, 3),
 )
+_K4_COEFFICIENTS = (
+    (7, 6, 15, 2, 12, 5, 10, 4, 3, 8),
+    (6, 7, 2, 15, 5, 12, 4, 10, 8, 3),
+    (13, 11, 12, 5, 15, 2, 3, 8, 10, 4),
+    (11, 13, 5, 12, 2, 15, 8, 3, 4, 10),
+    (9, 14, 10, 4, 3, 8, 15, 2, 12, 5),
+    (14, 9, 4, 10, 8, 3, 2, 15, 5, 12),
+)
 
 
 def _independent_signature_relation(message: bytes, encoded: bytes, public) -> bool:
     signature = Signature.decode(encoded)
     k = signature.k
     target, linear_maps = _reference_challenge(message, signature.salt, k)
-    schedule = _K2_COEFFICIENTS if k == 2 else _K3_COEFFICIENTS
+    schedule = (
+        _K2_COEFFICIENTS
+        if k == 2
+        else _K3_COEFFICIENTS
+        if k == 3
+        else _K4_COEFFICIENTS
+    )
     pairs = [(i, i) for i in range(k)]
     pairs.extend((i, j) for i in range(k) for j in range(i + 1, k))
 
@@ -172,7 +186,7 @@ def _independent_signature_relation(message: bytes, encoded: bytes, public) -> b
     return True
 
 
-@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("k", [2, 3, 4])
 def test_valid_signature_verifies_and_matches_independent_equation(k: int) -> None:
     keypair = generate_keypair(_DeterministicTestRandomSource(100 + k))
     message = b"educational signature"
@@ -186,7 +200,7 @@ def test_valid_signature_verifies_and_matches_independent_equation(k: int) -> No
     assert _independent_signature_relation(message, signature, keypair.public)
 
 
-@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("k", [2, 3, 4])
 @pytest.mark.parametrize("message", [b"", b"\x00\xff\x10\x80binary"])
 def test_empty_and_binary_messages(k: int, message: bytes) -> None:
     keypair = generate_keypair(_DeterministicTestRandomSource(200 + k))
@@ -199,7 +213,7 @@ def test_empty_and_binary_messages(k: int, message: bytes) -> None:
     assert verify(message, signature, keypair.public)
 
 
-@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("k", [2, 3, 4])
 def test_modified_message_and_signature_are_rejected(k: int) -> None:
     keypair = generate_keypair(_DeterministicTestRandomSource(300 + k))
     message = b"original"
@@ -218,7 +232,7 @@ def test_modified_message_and_signature_are_rejected(k: int) -> None:
     assert not verify(message, bytes(changed_salt), keypair.public)
 
 
-@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("k", [2, 3, 4])
 def test_malformed_signatures_are_rejected(k: int) -> None:
     keypair = generate_keypair(_DeterministicTestRandomSource(400 + k))
     message = b"format"
@@ -232,11 +246,16 @@ def test_malformed_signatures_are_rejected(k: int) -> None:
     assert not verify(message, signature + b"\x00", keypair.public)
     assert not verify(message, b"BAD!" + signature[4:], keypair.public)
     assert not verify(message, signature[:4] + b"\x02" + signature[5:], keypair.public)
-    assert not verify(message, signature[:5] + b"\x04" + signature[6:], keypair.public)
+    invalid_k = 5 if k == 4 else 4
+    assert not verify(
+        message,
+        signature[:5] + bytes((invalid_k,)) + signature[6:],
+        keypair.public,
+    )
     assert not verify(message, "not bytes", keypair.public)  # type: ignore[arg-type]
 
 
-@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("k", [2, 3, 4])
 def test_wrong_public_key_is_rejected(k: int) -> None:
     signer = generate_keypair(_DeterministicTestRandomSource(500 + k))
     other = generate_keypair(_DeterministicTestRandomSource(900 + k))
@@ -262,7 +281,7 @@ def test_malformed_public_key_shape_is_rejected() -> None:
     assert not verify(message, signature, replace(keypair.public, p1=()))
 
 
-@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("k", [2, 3, 4])
 def test_under_determined_solution_is_accepted_by_signer(k: int, monkeypatch) -> None:
     from simplified_mayo import scheme
 
@@ -319,7 +338,7 @@ def test_signing_retries_inconsistent_sampling(monkeypatch) -> None:
     assert verify(message, signature, keypair.public)
 
 
-def test_signing_exhausted_retries_and_k4_are_explicit(monkeypatch) -> None:
+def test_signing_exhausted_retries_and_unsupported_k_are_explicit(monkeypatch) -> None:
     from simplified_mayo import scheme
 
     keypair = generate_keypair(_DeterministicTestRandomSource(800))
@@ -342,7 +361,7 @@ def test_signing_exhausted_retries_and_k4_are_explicit(monkeypatch) -> None:
             max_attempts=2,
         )
     with pytest.raises(UnsupportedConfigurationError):
-        sign(b"unsupported", keypair.secret, k=4)
+        sign(b"unsupported", keypair.secret, k=5)
 
 
 def test_deterministic_signing_is_reproducible() -> None:

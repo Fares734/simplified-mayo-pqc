@@ -32,8 +32,8 @@ def _terms(k: int) -> tuple[Term, ...]:
 
 def _cauchy_matrix(columns: int) -> tuple[tuple[int, ...], ...]:
     """Build a 6-by-columns Cauchy matrix over the polynomial-basis GF(16)."""
-    if not 1 <= columns <= M:
-        raise ValueError("MDS schedule column count must be between 1 and 6")
+    if not 1 <= columns <= 10:
+        raise ValueError("MDS schedule column count must be between 1 and 10")
     return tuple(
         tuple(inverse(add(row, M + column)) for column in range(columns))
         for row in range(M)
@@ -43,25 +43,19 @@ def _cauchy_matrix(columns: int) -> tuple[tuple[int, ...], ...]:
 def whipping_schedule(k: int) -> WhippingSchedule:
     """Return an educational MDS schedule, not official MAYO coefficients.
 
-    The k=2 and k=3 matrices use C[i,j] = 1/(i + (6+j)) in GF(16).
-    k=4 has no whipping matrix because it would require 10 columns but only
-    six equation rows. Its metadata is explicitly labeled UOV-derived.
+    k=2, k=3, and k=4 use C[i,j] = 1/(i + (6+j)) in GF(16).
+    k=4 therefore has a 6 x 10 superregular matrix.  A superregular schedule
+    does not by itself prove that the complete signing construction is secure;
+    for this project it is an explicitly educational extension with no official
+    MAYO parameter-set or security claim.
     """
     if k not in (2, 3, 4):
         raise ValueError("k must be 2, 3, or 4")
     column_count = k * (k + 1) // 2
-    if column_count <= M:
-        return WhippingSchedule(
-            k=k,
-            m=M,
-            mode="mayo-style-educational",
-            terms=_terms(k),
-            coefficients=_cauchy_matrix(column_count),
-        )
     return WhippingSchedule(
         k=k,
         m=M,
-        mode="educational-uov",
-        terms=(),
-        coefficients=None,
+        mode="mayo-style-educational",
+        terms=_terms(k),
+        coefficients=_cauchy_matrix(column_count),
     )

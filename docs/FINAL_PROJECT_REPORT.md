@@ -10,14 +10,14 @@
 The project builds an inspectable academic laboratory for small-field
 multivariate signatures. Its objectives are to implement GF(16) arithmetic,
 finite-field linear solving, UOV-style oil-subspace maps, a MAYO-inspired
-diagonal/polar coupling for `k=2,3`, signing, public verification, and an
+diagonal/polar coupling for `k=2,3,4`, signing, public verification, and an
 Alice/Bob/Eve demonstration. It also checks mathematical invariants with
 independent tests and provides reproducible, non-cryptographic benchmarks.
 
 The professor's parameters are represented as `q=16`, `v=8`, `o=4`,
-`n=v+o=12`, and `m=6`. The `k=4` schedule is unavailable because its ten
-whipping terms cannot be represented by six independent equations; it is not
-silently treated as an official or supported signing mode.
+`n=v+o=12`, and `m=6`. The `k=4` schedule uses an explicitly custom extended
+Cauchy matrix and a `6 x 16` educational signing system; it is not an official
+MAYO mode.
 
 ## 2. Post-quantum cryptography background
 
@@ -183,7 +183,8 @@ malformed signature are rejected. The runnable command is
 - Python arithmetic is not constant-time.
 - Educational Cauchy coefficients and hash/salt choices do not establish
   protocol security.
-- `k=4` signing is unsupported under the six-equation schedule.
+- `k=4` is a separate educational Cauchy-whipped mode; it makes no official
+  MAYO or security claim.
 - Key objects have no wire serializer. Key-size figures are theoretical
   packed coefficient payload equivalents, not encoded key lengths.
 - The construction is suitable for testing algebra and demonstrating
@@ -198,8 +199,9 @@ message. Full methodology and limitations are in
 
 | k | Keygen mean | Sign mean | Verify mean | Public payload | Secret payload | Signature |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 5.3696 ms | 47.8144 ms | 6.5366 ms | 234 B | 250 B | 34 B |
-| 3 | 5.6213 ms | 148.4098 ms | 12.6041 ms | 234 B | 250 B | 40 B |
+| 2 | 6.6878 ms | 50.3299 ms | 6.9594 ms | 234 B | 250 B | 34 B |
+| 3 | 6.4029 ms | 163.5948 ms | 15.0635 ms | 234 B | 250 B | 40 B |
+| 4 | 6.4493 ms | 363.0194 ms | 21.8237 ms | 234 B | 250 B | 46 B |
 
 Means accompany medians and standard deviations in
 [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md); raw samples and charts are
@@ -227,7 +229,7 @@ Sources and exact size values are recorded in
 ## 13. Conclusion and future improvements
 
 The project delivers tested GF(16) algebra, an explicit educational
-oil-subspace construction, signing and public verification for `k=2,3`, an
+oil-subspace construction, signing and public verification for `k=2,3,4`, an
 Alice/Bob/Eve demonstration, and reproducible benchmark artifacts. Its
 academic value is in showing finite-field arithmetic, algebraic
 linearization, strict encoding, and the difference between a related

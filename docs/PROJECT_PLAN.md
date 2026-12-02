@@ -67,13 +67,13 @@ The main differences for this project are:
 |---|---|---|---|
 | Secret trapdoor | Oil variables vanish from oil-oil terms | Oil-and-Vinegar plus emulation/polar structure | Direct educational oil subspace `O`; no generic coordinate transform |
 | Public map | Map in public coordinates | Smaller map with polar whipping | Block map `P` vanishing on the secret oil subspace |
-| Multiple evaluations | Not required | Central diagonal-and-polar whipping | Educational Cauchy MDS coefficients for `k=2,3`; `k=4` has no matrix for `m=6` |
+| Multiple evaluations | Not required | Central diagonal-and-polar whipping | Educational Cauchy schedules for `k=2,3,4` |
 | Intended security | Scheme-family parameter dependent | NIST post-quantum candidate | None |
 
 This project must be described as an educational simplification, not as an
 implementation of the NIST Round 3 MAYO specification and not as a secure
-post-quantum signature scheme. The educational `k=2,3` signer and public
-verifier are implemented; `k=4` signing is unsupported with `m=6`.
+post-quantum signature scheme. Educational `k=2,3,4` signers and public
+verifiers are implemented; `k=4` is an explicitly custom Cauchy-whipped mode.
 
 ## 3. Sources used for the research summary
 
@@ -150,10 +150,10 @@ The implementation must use MAYO's whipped polar construction:
 
 This includes a diagonal term for every evaluation and a polar term for every
 pair. It must not implement `P(s1)+...+P(sk)` as a stand-in for official MAYO.
-For the toy assignment, the current `k=2,3` coefficient schedules are
-Cauchy-derived educational matrices with every square minor nonzero, not
-official MAYO coefficients. `k=4` requires ten columns while `m=6`, so no
-whipping matrix is provided. The educational implementation specifies its own SHAKE-derived linear term,
+For the toy assignment, the `k=2,3,4` coefficient schedules are
+Cauchy-derived educational matrices with every relevant square minor nonzero,
+not official MAYO coefficients. `k=4` uses a `6 x 10` superregular schedule
+and a `6 x 16` affine signing system. The educational implementation specifies its own SHAKE-derived linear term,
 salt handling, and transcript in
 [SIGNING_AND_VERIFICATION.md](SIGNING_AND_VERIFICATION.md); these are explicit
 departures from Round 3.
@@ -168,13 +168,14 @@ where `A` has `m=6` rows. The expected dimensions are:
 |---|---:|---:|---:|---:|
 | 2 | 8 | 6 | 12 bytes | 34 bytes |
 | 3 | 12 | 6 | 18 bytes | 40 bytes |
-| 4 | 16 | 6 | Unsupported | Unsupported |
+| 4 | 16 | 6 | 24 bytes | 46 bytes |
 
 The proposed padding is nibble packing.
 
-However, `k=4` is not compatible with this MAYO-style whipping construction
-for `m=6`: `k(k+1)/2 = 10 > 6`. Therefore it has no signing configuration in
-this project; it is only retained as a labeled educational UOV-derived mode.
+`k=4` does not have full column rank as a `6 x 10` schedule, but it can be
+full-row-rank and superregular. The implementation therefore uses it only as
+a custom educational extension with a `6 x 16` affine solve, not as official
+MAYO or a cryptographically established parameter set.
 
 If the linear system is inconsistent, rerun signing with new random vinegars.
 If it is solvable but underdetermined, set free variables to zero in the
@@ -295,8 +296,8 @@ and the key generator respects dimensions.
 6. Verify by recomputing the whipped polar expression and hash-derived linear
    term, then compare it exactly with the target.
 
-Exit criterion: for `k=2,3`, repeated valid signatures verify and tampered
-messages/signatures reject; `k=4` is explicitly unsupported.
+Exit criterion: for `k=2,3,4`, repeated valid signatures verify and tampered
+messages/signatures reject.
 
 ### Phase D - CLI and Alice/Bob/Eve demonstration
 

@@ -5,8 +5,8 @@
 The final source audit covered all package modules and tests, including finite
 field arithmetic, linear algebra, quadratic maps, key generation, hashing,
 randomness, signature encoding, signing, public verification, the interactive
-demo, and the benchmark runner. The complete suite passed: **72 passed in
-5.01s**.
+demo, and the benchmark runner. The complete suite passed: **81 passed in
+11.96s**.
 
 This is an educational GF(16) construction inspired by selected MAYO ideas.
 It is not the MAYO specification, is not interoperable with MAYO, and is not
@@ -20,7 +20,7 @@ suitable for security-sensitive use.
 | `linalg.py` | GF(16) matrix operations, RREF, rank, linear solving |
 | `quadratic.py` | Quadratic maps and polar forms |
 | `keys.py` | Educational `P1/P2/P3` key generation and oil-subspace property |
-| `whipping.py` | Educational Cauchy schedules for `k=2,3`; no `k=4` schedule |
+| `whipping.py` | Educational Cauchy schedules for `k=2,3,4` |
 | `rng.py` | `secrets`-backed defaults and explicit injectable randomness |
 | `hashing.py` | Domain-separated message digest and challenge derivation |
 | `scheme.py` | Signature representation, relation evaluation, oil-system solve |
@@ -36,11 +36,14 @@ build the same public quadratic map Bob evaluates. Tests independently check
 the public map and the final signature equation rather than relying solely on
 the production evaluator.
 
-For `k=2,3`, the signer and verifier use the same domain-separated transcript,
+Oil generation now retries until `O` has full column rank 4. The key test
+generates 100 seeded keypairs and verifies `rank(O)=4` for every one.
+
+For `k=2,3,4`, the signer and verifier use the same domain-separated transcript,
 six-equation Cauchy-whipped diagonal/polar relation, and custom signature
 encoding. The signing solver handles consistent underdetermined systems as
-valid and retries only inconsistent systems. `k=4` is rejected explicitly:
-its ten terms cannot form a full-column-rank schedule with six equations.
+valid and retries only inconsistent systems. `k=4` uses a `6 x 10`
+superregular schedule and a `6 x 16` affine oil system.
 
 ## Input handling, errors, and serialization
 
@@ -104,7 +107,6 @@ specific release or local build has them enabled. See
   custom signature format. It makes no security or post-quantum security
   claim.
 - Python arithmetic is not constant-time.
-- `k=4` has no signer or benchmark.
 - Keys have no actual encoded format; key-byte figures are explicitly
   coefficient-payload equivalents.
 - Timing varies substantially across samples; results are for this one
@@ -116,7 +118,7 @@ specific release or local build has them enabled. See
 ## Final validation
 
 ```text
-72 passed in 5.01s
+81 passed in 11.96s
 ```
 
 The Alice/Bob/Eve command accepted the original for both supported modes and

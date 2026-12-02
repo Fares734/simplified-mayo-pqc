@@ -2,7 +2,7 @@
 
 ## Scope
 
-This document defines the project's toy `k=2,3` signing relation. The
+This document defines the project's toy `k=2,3,4` signing relation. The
 implementation is not the official MAYO Round 3 algorithm, does not use a
 standard MAYO parameter set, and is not secure for real use. All public map
 outputs and target vectors have six GF(16) elements.
@@ -43,10 +43,10 @@ transcript, signature encoding, or official dimensions.
 q=16, n=12, v=8, o=4, m=6
 k=2: 6 equations x 8 unknown oil values
 k=3: 6 equations x 12 unknown oil values
-k=4: unsupported (10 whipping terms cannot fit in 6 rows)
+k=4: 6 equations x 16 unknown oil values; 10-term educational Cauchy schedule
 ```
 
-For `k=2,3`, `E` is the Cauchy-derived `6 x r` matrix documented in
+For `k=2,3,4`, `E` is the Cauchy-derived `6 x r` matrix documented in
 [MATHEMATICAL_DESIGN.md](MATHEMATICAL_DESIGN.md), where `r=k(k+1)/2`.
 Term columns are all diagonal pairs first, then cross pairs in lexicographic
 order. The matrices are educational MDS matrices, not official MAYO constants.
@@ -152,6 +152,7 @@ fail for the tested cases.
   MAYO parameter adaptation.
 - No security, constant-time behavior, EUF-CMA property, or production
   suitability is claimed.
-- `k=4` signing is unsupported for `m=6`.
+- `k=4` is a custom educational Cauchy-whipped mode; see
+  [K4_MATHEMATICAL_FEASIBILITY.md](K4_MATHEMATICAL_FEASIBILITY.md).
 - See [FOUNDATION_AUDIT.md](FOUNDATION_AUDIT.md) and
   [PROGRESS.md](PROGRESS.md) for audited foundations, tests, and current status.

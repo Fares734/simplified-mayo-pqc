@@ -86,9 +86,10 @@ exhaustive minor checks are recorded in [FOUNDATION_AUDIT.md](FOUNDATION_AUDIT.m
 
 These are mathematically justified educational MDS coefficients, not constants
 from the official MAYO specification or a complete MAYO parameter set.
-For `k=4`, `r=10>m=6`; a six-row matrix cannot have ten independent columns.
-No whipping coefficients are supplied for that case; it is only labeled as a
-separate educational UOV-derived mode.
+For `k=4`, `r=10>m=6`. A `6 x 10` matrix cannot have full column rank, but
+it can have full row rank and be superregular. The implementation now uses
+the exact extended Cauchy schedule and a `6 x 16` signing system. This is an
+educational construction, not an official MAYO schedule or parameter set.
 
 ## Educational signing and verification construction
 
@@ -149,8 +150,9 @@ checked by re-evaluating the exact equation before encoding.
 
 The signature wire format is educational and canonical: a fixed `EDUS` magic,
 version byte, `k` byte, low-nibble-first encoding of the `12k` public
-coordinates, and the 16-byte salt. `k=2` and `k=3` are supported. No `k=4`
-signature is defined.
+coordinates, and the 16-byte salt. `k=2`, `k=3`, and `k=4` are supported.
+For `k=4`, the payload contains 48 nibbles and is 24 bytes, so the encoded
+signature is 46 bytes.
 
 ### Deliberate departures from MAYO Round 3
 
@@ -179,7 +181,7 @@ equation has `m=6` rows and `k*o` oil unknowns:
 |---|---:|---:|---|
 | 2 | 8 | 6 | Underdetermined if coefficient rank is 6 |
 | 3 | 12 | 6 | Underdetermined if coefficient rank is 6 |
-| 4 | 16 | 6 | No standard whipping schedule; no signer exists here |
+| 4 | 16 | 6 | Underdetermined if coefficient rank is 6 |
 
 An underdetermined consistent system is a valid algebraic solution. The solver
 sets free variables to zero and reports `UNDERDETERMINED`; the signer accepts
@@ -196,8 +198,8 @@ evaluates all diagonal and cross-polar terms with the same `E`, and accepts iff
 
 1. The toy transcript intentionally does not match the official MAYO transcript.
 2. Do not treat the toy Cauchy matrices as the specification's coefficients.
-3. Keep `k=4` outside the MAYO-style path for `m=6`; no signature support is
-   provided for it.
+3. Treat `k=4` as a custom educational Cauchy-whipped extension, not as an
+   official MAYO mode or a cryptographically established parameter set.
 4. The custom signature encoding is not an official MAYO format.
 
 ## Security warning

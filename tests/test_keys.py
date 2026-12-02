@@ -11,6 +11,7 @@ from simplified_mayo.keys import (
 )
 from simplified_mayo.gf16 import add, multiply
 from simplified_mayo.linalg import mat_vector_multiply
+from simplified_mayo.linalg import matrix_rank
 
 
 class _DeterministicTestRandomSource:
@@ -91,6 +92,14 @@ def test_key_dimensions_and_oil_subspace_property() -> None:
         assert keypair.secret.p2 == keypair.public.p2
         assert keypair.secret.p3 == keypair.public.p3
         assert evaluate_secret_oil_subspace(keypair.public, keypair.secret) == [0] * M
+
+
+def test_every_generated_oil_subspace_has_rank_four() -> None:
+    for seed in range(100):
+        keypair = generate_keypair(_DeterministicTestRandomSource(seed))
+        assert len(keypair.secret.oil_subspace) == V
+        assert all(len(row) == OIL for row in keypair.secret.oil_subspace)
+        assert matrix_rank([list(row) for row in keypair.secret.oil_subspace]) == OIL
 
 
 def test_public_map_evaluation_on_small_oil_vectors() -> None:

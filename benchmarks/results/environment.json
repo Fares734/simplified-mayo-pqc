@@ -10,7 +10,8 @@
   "message_bytes": 41,
   "k_values": [
     2,
-    3
+    3,
+    4
   ],
   "randomness": "default secrets-backed system randomness"
 }

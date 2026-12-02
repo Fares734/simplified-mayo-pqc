@@ -9,16 +9,15 @@ multivariate Oil-and-Vinegar components in GF(16), with parameters
 
 The project implements field arithmetic, finite-field linear algebra, quadratic
 maps, secret oil subspaces, polar forms, educational whipping schedules, and a
-toy signing/verification workflow for `k=2,3`. It is not the NIST MAYO
+toy signing/verification workflow for `k=2,3,4`. It is not the NIST MAYO
 specification and is not cryptographically secure; do not use it for
 authentication or production security.
 
 For `k=2` and `k=3`, the project defines a Cauchy-derived MDS matrix for the
 MAYO-style term dimensions and a fully specified educational message/salt
 transcript. These are not constants or algorithms from the official MAYO
-specification. `k=4` is unsupported for signing: ten required term columns
-cannot fit in six equations, so no whipping matrix or signature mode is
-provided.
+specification. The project now includes a custom educational Cauchy-whipped
+signing mode for `k=4`; this is not official MAYO and has no security claim.
 
 ## Development status
 
@@ -33,10 +32,10 @@ are in [docs/FINAL_TECHNICAL_AUDIT.md](docs/FINAL_TECHNICAL_AUDIT.md),
 
 ## Setup
 
-Python 3.13.2 or a compatible Python 3.13 interpreter is expected.
+Python 3.14 is the current documented runtime.
 
 ```powershell
-py -3.13 -m venv .venv
+py -3.14 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
@@ -46,9 +45,9 @@ python -m simplified_mayo.benchmark --iterations 20 --output-dir benchmarks\resu
 ```
 
 The demo shows Alice signing, Bob accepting the original, and Bob rejecting
-Eve's modified message/signature for `k=2` and `k=3`.
+Eve's modified message/signature for `k=2`, `k=3`, and `k=4`.
 
-The benchmark runs the same message and environment for `k=2` and `k=3`,
+The benchmark runs the same message and environment for `k=2`, `k=3`, and `k=4`,
 alternates their measurement order, performs one unrecorded warm-up per mode,
 and writes raw samples, summaries, environment metadata, and SVG comparison
 graphs under `benchmarks\results`. Key-size values are canonical packed-field

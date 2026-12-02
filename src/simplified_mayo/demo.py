@@ -25,7 +25,7 @@ def demonstrate(
     """Run the same valid/tampered-message cases for supported k values."""
     message = b"Alice's educational MAYO-style signature demonstration."
     results: list[DemoResult] = []
-    for k in (2, 3):
+    for k in (2, 3, 4):
         keypair = generate_keypair(rng)
         signature = sign(message, keypair.secret, k=k, rng=rng)
         changed_signature = bytearray(signature)

@@ -11,6 +11,7 @@ from .linalg import (
     mat_identity,
     mat_multiply,
     mat_transpose,
+    matrix_rank,
 )
 from .quadratic import QuadraticMap, quadratic_matrix
 from .rng import RandomSource, random_field_element
@@ -131,9 +132,21 @@ def _derive_p3(p1: Matrix, p2: Matrix, oil: Matrix) -> Matrix:
     return result
 
 
+def _generate_full_rank_oil(rng: RandomSource | None = None) -> Matrix:
+    """Generate an 8x4 oil-subspace matrix with guaranteed column rank 4."""
+    for _ in range(256):
+        oil = [
+            [random_field_element(rng) for _ in range(OIL)]
+            for _ in range(V)
+        ]
+        if matrix_rank(oil) == OIL:
+            return oil
+    raise RuntimeError("could not generate a full-rank oil-subspace matrix")
+
+
 def generate_keypair(rng: RandomSource | None = None) -> KeyPair:
     """Generate a toy key pair; by default all randomness comes from secrets."""
-    oil = [[random_field_element(rng) for _ in range(OIL)] for _ in range(V)]
+    oil = _generate_full_rank_oil(rng)
     p1_components: list[tuple[tuple[int, ...], ...]] = []
     p2_components: list[tuple[tuple[int, ...], ...]] = []
     p3_components: list[tuple[tuple[int, ...], ...]] = []

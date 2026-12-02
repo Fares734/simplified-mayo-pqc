@@ -23,7 +23,7 @@ from .verification import verify
 
 _MESSAGE = b"Educational MAYO-style benchmark message."
 _TIMING_FIELDS = ("keygen_ms", "sign_ms", "verify_ms")
-_COLORS = {2: "#276FBF", 3: "#F28E2B"}
+_COLORS = {2: "#276FBF", 3: "#F28E2B", 4: "#59A14F"}
 
 
 @dataclass(frozen=True)
@@ -96,7 +96,7 @@ def _measure_once(k: int, iteration: int) -> BenchmarkSample:
 
 def _summary(samples: Sequence[BenchmarkSample]) -> list[dict[str, int | float]]:
     rows: list[dict[str, int | float]] = []
-    for k in (2, 3):
+    for k in (2, 3, 4):
         group = [sample for sample in samples if sample.k == k]
         if not group:
             raise ValueError(f"no samples recorded for k={k}")
@@ -216,7 +216,7 @@ def run_benchmarks(
     iterations: int = 20,
     output_dir: str | Path = Path("benchmarks") / "results",
 ) -> tuple[Path, ...]:
-    """Run paired k=2/k=3 samples and write raw data, summaries, metadata, and SVGs."""
+    """Run paired k=2/k=3/k=4 samples and write raw data, summaries, metadata, and SVGs."""
     if (
         not isinstance(iterations, int)
         or isinstance(iterations, bool)
@@ -226,12 +226,12 @@ def run_benchmarks(
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
 
-    for k in (2, 3):
+    for k in (2, 3, 4):
         _measure_once(k, iteration=0)
 
     samples: list[BenchmarkSample] = []
     for iteration in range(1, iterations + 1):
-        order = (2, 3) if iteration % 2 else (3, 2)
+        order = (2, 3, 4) if iteration % 2 else (4, 3, 2)
         for k in order:
             samples.append(_measure_once(k, iteration))
     samples.sort(key=lambda sample: (sample.k, sample.iteration))
@@ -264,7 +264,7 @@ def run_benchmarks(
                 "warmup_iterations_per_configuration": 1,
                 "timing_clock": "time.perf_counter_ns",
                 "message_bytes": len(_MESSAGE),
-                "k_values": [2, 3],
+                "k_values": [2, 3, 4],
                 "randomness": "default secrets-backed system randomness",
             },
             indent=2,
@@ -296,7 +296,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
     paths = run_benchmarks(args.iterations, args.output_dir)
-    print(f"Completed {args.iterations} measured iterations for each of k=2 and k=3.")
+    print(f"Completed {args.iterations} measured iterations for each of k=2, k=3, and k=4.")
     for path in paths:
         print(path)
 

@@ -214,25 +214,27 @@ Status: Complete.
   logical CPUs; 20 measured samples per supported `k`, one warm-up per mode.
 - Same 41-byte message and host; measurement order alternates; each timed
   signature is verified.
-- `k=2`: key generation mean 5.3696 ms, signing mean 47.8144 ms, verification
-  mean 6.5366 ms; key payload equivalents 234/250 B; signature 34 B.
-- `k=3`: key generation mean 5.6213 ms, signing mean 148.4098 ms,
-  verification mean 12.6041 ms; key payload equivalents 234/250 B; signature
+- `k=2`: key generation mean 6.6878 ms, signing mean 50.3299 ms, verification
+  mean 6.9594 ms; key payload equivalents 234/250 B; signature 34 B.
+- `k=3`: key generation mean 6.4029 ms, signing mean 163.5948 ms,
+  verification mean 15.0635 ms; key payload equivalents 234/250 B; signature
   40 B.
+- `k=4`: key generation mean 6.4493 ms, signing mean 363.0194 ms,
+  verification mean 21.8237 ms; key payload equivalents 234/250 B; signature
+  46 B.
 - Raw samples, standard deviations, medians, and limitations are in
-  `docs/BENCHMARK_RESULTS.md` and `benchmarks/results/`. No `k=4` signing
-  benchmark was run.
+  `docs/BENCHMARK_RESULTS.md` and `benchmarks/results/`.
 
 ### Final validation and actual results
 
-- Complete test suite: **72 passed in 5.01s**.
-- `python -m simplified_mayo.demo`: both `k=2` and `k=3` accepted the original
+- Complete test suite: **81 passed in 11.96s**.
+- `python -m simplified_mayo.demo`: `k=2`, `k=3`, and `k=4` accepted the original
   and rejected the altered message, altered signature, and malformed
   signature.
 - `python -m simplified_mayo.benchmark --iterations 20 --output-dir benchmarks\results`:
   completed 20 measured samples for each supported configuration and generated
   both CSVs, environment metadata, and both SVG graphs.
-- The raw CSV contains 40 measured samples; the summary has one row per
+- The raw CSV contains 60 measured samples; the summary has one row per
   supported `k`. File presence and graph contents were checked.
 
 ### Remaining limitations
@@ -244,4 +246,21 @@ Status: Complete.
   could not be queried; upstream project listings are not evidence of local
   availability.
 - The project remains educational, non-interoperable with MAYO, and
-  unsuitable for security-sensitive use. `k=4` remains unsigned.
+  unsuitable for security-sensitive use. `k=4` is now a custom educational
+  mode, not official MAYO.
+
+## Superseding k=4 audit result
+
+The historical Milestones 1-8 statements above that `k=4` is unsupported
+describe the implementation state at those earlier gates. After the later
+mathematical review, the project implemented a separate custom educational
+`k=4` Cauchy-whipped signer and verifier.
+
+- Oil-subspace generation retries until an `8 x 4` matrix has rank exactly 4.
+- `k=4` uses a `6 x 10` superregular Cauchy schedule and a `6 x 16` affine
+  signing system.
+- The exact minor count is 8007, with no zero square minors.
+- Valid `k=4` signatures verify, and modified/malformed/wrong-key cases reject.
+- `k=4` is benchmarked as 46 encoded bytes for its signature; key payload
+  equivalents remain 234/250 bytes.
+- The implementation is still not official MAYO and has no security claim.

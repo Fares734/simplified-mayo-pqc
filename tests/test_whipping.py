@@ -67,12 +67,23 @@ def test_k3_educational_whipping_matrix_has_mds_minors() -> None:
     assert _assert_all_square_minors_nonzero(schedule.coefficients) == 923
 
 
-def test_k4_has_no_fabricated_mayo_whipping_matrix() -> None:
+def test_k4_educational_whipping_matrix_is_superregular() -> None:
     schedule = whipping_schedule(4)
-    assert schedule.mode == "educational-uov"
+    assert schedule.mode == "mayo-style-educational"
     assert schedule.m == 6
-    assert schedule.terms == ()
-    assert schedule.coefficients is None
+    assert schedule.terms == (
+        (0, 0), (1, 1), (2, 2), (3, 3),
+        (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3),
+    )
+    assert schedule.coefficients == (
+        (7, 6, 15, 2, 12, 5, 10, 4, 3, 8),
+        (6, 7, 2, 15, 5, 12, 4, 10, 8, 3),
+        (13, 11, 12, 5, 15, 2, 3, 8, 10, 4),
+        (11, 13, 5, 12, 2, 15, 8, 3, 4, 10),
+        (9, 14, 10, 4, 3, 8, 15, 2, 12, 5),
+        (14, 9, 4, 10, 8, 3, 2, 15, 5, 12),
+    )
+    assert _assert_all_square_minors_nonzero(schedule.coefficients) == 8007
 
 
 def test_invalid_k_is_rejected() -> None:

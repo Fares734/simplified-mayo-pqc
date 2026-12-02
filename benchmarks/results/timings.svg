@@ -3,26 +3,35 @@
 <text x="30" y="34" font-family="Arial" font-size="21" font-weight="bold">Mean operation time (ms; each panel has its own scale)</text>
 <text x="30" y="78" font-family="Arial" font-size="16" font-weight="bold">Keygen</text>
 <text x="30" y="108" font-family="Arial" font-size="14">k=2</text>
-<rect x="80" y="92" width="573.13" height="21" fill="#276FBF"/>
-<text x="663.13" y="108" font-family="Arial" font-size="13">5.3696</text>
+<rect x="80" y="92" width="600.00" height="21" fill="#276FBF"/>
+<text x="690.00" y="108" font-family="Arial" font-size="13">6.6878</text>
 <text x="30" y="139" font-family="Arial" font-size="14">k=3</text>
-<rect x="80" y="123" width="600.00" height="21" fill="#F28E2B"/>
-<text x="690.00" y="139" font-family="Arial" font-size="13">5.6213</text>
+<rect x="80" y="123" width="574.44" height="21" fill="#F28E2B"/>
+<text x="664.44" y="139" font-family="Arial" font-size="13">6.4029</text>
+<text x="30" y="170" font-family="Arial" font-size="14">k=4</text>
+<rect x="80" y="154" width="578.60" height="21" fill="#59A14F"/>
+<text x="668.60" y="170" font-family="Arial" font-size="13">6.4493</text>
 <line x1="80" y1="154" x2="700" y2="154" stroke="#555" stroke-width="1"/>
 <text x="30" y="190" font-family="Arial" font-size="16" font-weight="bold">Sign</text>
 <text x="30" y="220" font-family="Arial" font-size="14">k=2</text>
-<rect x="80" y="204" width="193.31" height="21" fill="#276FBF"/>
-<text x="283.31" y="220" font-family="Arial" font-size="13">47.8144</text>
+<rect x="80" y="204" width="83.19" height="21" fill="#276FBF"/>
+<text x="173.19" y="220" font-family="Arial" font-size="13">50.3299</text>
 <text x="30" y="251" font-family="Arial" font-size="14">k=3</text>
-<rect x="80" y="235" width="600.00" height="21" fill="#F28E2B"/>
-<text x="690.00" y="251" font-family="Arial" font-size="13">148.4098</text>
+<rect x="80" y="235" width="270.39" height="21" fill="#F28E2B"/>
+<text x="360.39" y="251" font-family="Arial" font-size="13">163.5948</text>
+<text x="30" y="282" font-family="Arial" font-size="14">k=4</text>
+<rect x="80" y="266" width="600.00" height="21" fill="#59A14F"/>
+<text x="690.00" y="282" font-family="Arial" font-size="13">363.0194</text>
 <line x1="80" y1="266" x2="700" y2="266" stroke="#555" stroke-width="1"/>
 <text x="30" y="302" font-family="Arial" font-size="16" font-weight="bold">Verify</text>
 <text x="30" y="332" font-family="Arial" font-size="14">k=2</text>
-<rect x="80" y="316" width="311.16" height="21" fill="#276FBF"/>
-<text x="401.16" y="332" font-family="Arial" font-size="13">6.5366</text>
+<rect x="80" y="316" width="191.34" height="21" fill="#276FBF"/>
+<text x="281.34" y="332" font-family="Arial" font-size="13">6.9594</text>
 <text x="30" y="363" font-family="Arial" font-size="14">k=3</text>
-<rect x="80" y="347" width="600.00" height="21" fill="#F28E2B"/>
-<text x="690.00" y="363" font-family="Arial" font-size="13">12.6041</text>
+<rect x="80" y="347" width="414.14" height="21" fill="#F28E2B"/>
+<text x="504.14" y="363" font-family="Arial" font-size="13">15.0635</text>
+<text x="30" y="394" font-family="Arial" font-size="14">k=4</text>
+<rect x="80" y="378" width="600.00" height="21" fill="#59A14F"/>
+<text x="690.00" y="394" font-family="Arial" font-size="13">21.8237</text>
 <line x1="80" y1="378" x2="700" y2="378" stroke="#555" stroke-width="1"/>
 </svg>

@@ -39,8 +39,8 @@ def derive_challenge(
         raise ValueError("message digest must contain 32 bytes")
     if not isinstance(salt, bytes) or len(salt) != SALT_BYTES:
         raise ValueError("salt must contain 16 bytes")
-    if k not in (2, 3):
-        raise ValueError("the MAYO-style educational mode supports k=2 or k=3")
+    if k not in (2, 3, 4):
+        raise ValueError("the MAYO-style educational mode supports k=2, k=3, or k=4")
 
     field_elements = M + k * M * N
     stream_bytes = shake_256(

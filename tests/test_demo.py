@@ -14,9 +14,9 @@ class _DeterministicTestRandomSource:
         return self._random.getrandbits(length * 8).to_bytes(length, "big")
 
 
-def test_alice_bob_eve_demo_for_both_supported_modes() -> None:
+def test_alice_bob_eve_demo_for_all_supported_modes() -> None:
     results = demonstrate(_DeterministicTestRandomSource(20261128))
-    assert tuple(result.k for result in results) == (2, 3)
+    assert tuple(result.k for result in results) == (2, 3, 4)
     for result in results:
         assert result.bob_accepts_original
         assert result.eve_changed_message_rejected

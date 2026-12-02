@@ -8,6 +8,9 @@
 <text x="30" y="127" font-family="Arial" font-size="14">k=3</text>
 <rect x="80" y="112" width="580.32" height="19" fill="#F28E2B"/>
 <text x="670.32" y="127" font-family="Arial" font-size="13">234</text>
+<text x="30" y="154" font-family="Arial" font-size="14">k=4</text>
+<rect x="80" y="139" width="580.32" height="19" fill="#59A14F"/>
+<text x="670.32" y="154" font-family="Arial" font-size="13">234</text>
 <text x="30" y="167" font-family="Arial" font-size="16" font-weight="bold">Secret key payload</text>
 <text x="30" y="192" font-family="Arial" font-size="14">k=2</text>
 <rect x="80" y="177" width="620.00" height="19" fill="#276FBF"/>
@@ -15,6 +18,9 @@
 <text x="30" y="219" font-family="Arial" font-size="14">k=3</text>
 <rect x="80" y="204" width="620.00" height="19" fill="#F28E2B"/>
 <text x="710.00" y="219" font-family="Arial" font-size="13">250</text>
+<text x="30" y="246" font-family="Arial" font-size="14">k=4</text>
+<rect x="80" y="231" width="620.00" height="19" fill="#59A14F"/>
+<text x="710.00" y="246" font-family="Arial" font-size="13">250</text>
 <text x="30" y="259" font-family="Arial" font-size="16" font-weight="bold">Signature</text>
 <text x="30" y="284" font-family="Arial" font-size="14">k=2</text>
 <rect x="80" y="269" width="84.32" height="19" fill="#276FBF"/>
@@ -22,4 +28,7 @@
 <text x="30" y="311" font-family="Arial" font-size="14">k=3</text>
 <rect x="80" y="296" width="99.20" height="19" fill="#F28E2B"/>
 <text x="189.20" y="311" font-family="Arial" font-size="13">40</text>
+<text x="30" y="338" font-family="Arial" font-size="14">k=4</text>
+<rect x="80" y="323" width="114.08" height="19" fill="#59A14F"/>
+<text x="204.08" y="338" font-family="Arial" font-size="13">46</text>
 </svg>

@@ -9,8 +9,9 @@ definitions.
 
 | k | Key generation mean ± SD (median) | Signing mean ± SD (median) | Verification mean ± SD (median) | Public key payload | Secret key payload | Signature |
 |---:|---:|---:|---:|---:|---:|---:|
-| 2 | 5.3696 ± 1.4459 (4.8796) | 47.8144 ± 11.9569 (41.4551) | 6.5366 ± 2.3326 (5.7878) | 234 B | 250 B | 34 B |
-| 3 | 5.6213 ± 2.0108 (4.5106) | 148.4098 ± 31.0982 (138.2677) | 12.6041 ± 2.5291 (11.8502) | 234 B | 250 B | 40 B |
+| 2 | 6.6878 ± 3.4500 (4.7662) | 50.3299 ± 21.9082 (40.2284) | 6.9594 ± 3.8365 (5.3414) | 234 B | 250 B | 34 B |
+| 3 | 6.4029 ± 3.9845 (4.6994) | 163.5948 ± 89.0011 (129.5348) | 15.0635 ± 6.7578 (11.5299) | 234 B | 250 B | 40 B |
+| 4 | 6.4493 ± 3.0902 (5.4532) | 363.0194 ± 142.2093 (316.2503) | 21.8237 ± 6.5895 (19.3873) | 234 B | 250 B | 46 B |
 
 Key byte counts are packed-field payload equivalents, not actual key
 serialization sizes. Signature byte counts are the actual custom encoded
@@ -30,22 +31,22 @@ format. None of these sizes or timings describe official MAYO.
 - [Timing graph SVG](../benchmarks/results/timings.svg)
 - [Size graph SVG](../benchmarks/results/sizes.svg)
 
-The CSV files contain 40 measured rows in total (20 for each supported `k`).
+The CSV files contain 60 measured rows in total (20 for each supported `k`).
 The benchmark verified each generated signature before writing its sample.
 
 ## Interpretation and caveats
 
-In this run, `k=3` took longer on average than `k=2` for signing and
-verification. Its oil system has 12 rather than 8 unknowns and its transcript
-and signature contain more elements. These are observed results, not a
-security/performance tradeoff claim. Key generation and the logical key
-payload sizes are independent of `k` in this implementation.
+In this run, larger `k` values took longer on average for signing and
+verification. `k=3` has 12 oil unknowns and `k=4` has 16, versus 8 for
+`k=2`; the transcript and signature also contain more elements. These are
+observed results, not a security/performance tradeoff claim. Key generation
+and the logical key payload sizes are independent of `k` in this implementation.
 
 The run showed meaningful host/runtime variation, especially for `k=3`
 signing and verification. The figures come from one Windows machine and one
 Python 3.14.2 interpreter, without CPU isolation or frequency control. They
 should be reproduced on the target presentation machine before making any
-broader performance claims. `k=4` was excluded because it has no signer.
+broader performance claims.
 
 ## liboqs comparison
 

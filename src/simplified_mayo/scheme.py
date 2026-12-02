@@ -34,7 +34,7 @@ class Signature:
     salt: bytes
 
     def encode(self) -> bytes:
-        if self.k not in (2, 3) or len(self.vectors) != self.k:
+        if self.k not in (2, 3, 4) or len(self.vectors) != self.k:
             raise ValueError("signature has an unsupported k or vector count")
         if any(len(vector) != N for vector in self.vectors):
             raise ValueError("signature vector has the wrong dimension")
@@ -61,7 +61,7 @@ class Signature:
         if encoded[len(SIGNATURE_MAGIC)] != SIGNATURE_VERSION:
             raise ValueError("signature version is unsupported")
         k = encoded[len(SIGNATURE_MAGIC) + 1]
-        if k not in (2, 3):
+        if k not in (2, 3, 4):
             raise ValueError("signature k is unsupported")
 
         payload_elements = k * N
@@ -220,12 +220,11 @@ def _signature_vectors(
 
 def _require_supported_k(k: int) -> WhippingSchedule:
     if not isinstance(k, int) or isinstance(k, bool):
-        raise ValueError("k must be 2 or 3")
+        raise ValueError("k must be 2, 3, or 4")
     schedule = whipping_schedule(k) if k in (2, 3, 4) else None
     if schedule is None or schedule.coefficients is None:
         raise UnsupportedConfigurationError(
-            "signing is supported only for k=2 or k=3; k=4 needs 10 terms "
-            "but m=6"
+            "no educational whipping schedule is available for this k"
         )
     return schedule
 

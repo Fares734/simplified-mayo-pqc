@@ -32,5 +32,5 @@ asserts each outcome. Deterministic randomness is not used by default.
 
 This demonstrates functional consistency and tamper rejection for the toy
 equation. It does not show resistance to cryptanalysis or provide a real
-signature security guarantee. `k=4` is not signed because no supported
-MAYO-style whipping schedule exists for `m=6`.
+signature security guarantee. `k=4` is also included as a custom
+educational Cauchy-whipped signing mode; it is not official MAYO.

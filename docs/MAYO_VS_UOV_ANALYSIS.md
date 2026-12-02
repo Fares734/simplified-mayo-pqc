@@ -116,24 +116,26 @@ and the whipping schedule must be MDS. Therefore:
 |---|---:|---:|---|
 | 2 | 3 | 6 | Yes |
 | 3 | 6 | 6 | Boundary: yes, with a valid MDS schedule |
-| 4 | 10 | 6 | No |
+| 4 | 10 | 6 | Educational mode: superregular schedule + 6 x 16 solve |
 
-For `k=4`, there are 10 pairing labels but only a six-row target. An MDS
-schedule of size 10 over GF(16) cannot fit the standard dimension constraint.
-It would require at least `m=10` or a substantially different construction.
+For `k=4`, there are 10 pairing labels and only a six-row target. A `6 x 10`
+matrix cannot have full column rank, but it can have full row rank and be
+superregular. This does not prove an official MAYO parameter set or security;
+it only allows the existing educational affine construction to add a
+custom Cauchy schedule and a `6 x 16` signing system.
 
 ## Three approaches
 
 | Approach | Mathematical basis | Advantages | Limitations | Assignment compatibility |
 |---|---|---|---|---|
 | A. Official MAYO | NIST parameters and exact specification | Highest fidelity, audited conventions | Cannot simply replace official parameters; official parameter sets are large | Only by a clearly justified parameter adaptation |
-| B. Simplified official-style MAYO | One public map, oil subspace, polar terms, whipping, and GF16 Gaussian elimination | Preserves the mechanism; k=2 and k=3 are mathematically valid | k=4 excluded or marked as deviation; no real security claim | Best academically correct interpretation |
+| B. Simplified official-style MAYO | One public map, oil subspace, polar terms, whipping, and GF16 Gaussian elimination | Preserves the mechanism; k=2, k=3, and k=4 are toy experiments | k=4 needs an explicitly custom Cauchy extension; no real security claim | Best academically correct interpretation |
 | C. UOV-derived educational construction | Independent maps or a public evaluation sum | Simple to implement and explain | It is not MAYO and loses polar whipping | Only as a labeled fallback/comparison |
 
 ## Corrected toy construction
 
 The educational implementation uses Approach B's coupled diagonal/polar
-structure for `k=2,3`, with explicit toy transcripts and coefficients:
+structure for `k=2,3,4`, with explicit toy transcripts and coefficients:
 
 1. Generate `P1_a` and `P2_a` over GF(16).
 2. Generate the oil subspace matrix `O`.
@@ -145,10 +147,10 @@ structure for `k=2,3`, with explicit toy transcripts and coefficients:
 8. Solve the resulting `m x k*o` system.
 9. Verify with the same whipped expression.
 
-For `k=4`, the ten required term columns cannot have full column rank in six
-rows, so no standard whipping matrix satisfies `m=6`. The code records only a
-separate educational mode label; it does not implement a `k=4` signer. Any
-future experiment must state “UOV-derived educational mode,” not “MAYO k=4.”
+For `k=4`, the ten term columns cannot have full column rank in six rows, but
+the matrix can be full-row-rank and superregular. The implementation adds the
+extended Cauchy schedule and solves a `6 x 16` affine system. This is a
+custom educational mode, not official MAYO `k=4`.
 
 ## References
 

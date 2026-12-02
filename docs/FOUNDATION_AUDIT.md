@@ -4,8 +4,9 @@
 
 This audit covers GF(16), finite-field linear algebra, homogeneous quadratic
 maps and polar forms, the oil-subspace key representation, whipping schedule
-dimensions, and deterministic test randomness. It does **not** implement or
-audit signing, verification, message hashing, or signature serialization.
+dimensions, and deterministic test randomness. Signing and verification
+follow-ups are recorded separately in the signing, verification, and final
+QA documents.
 
 The complete test suite passes: **40 passed**. The audited schedules for
 `k=2,3` are educational MDS constructions; they are not official MAYO
@@ -129,8 +130,8 @@ For `k` vectors, the number of diagonal plus cross-polar terms is
 
 - `k=2`: `r=3`, so the schedule is `6 x 3`;
 - `k=3`: `r=6`, so the schedule is `6 x 6`;
-- `k=4`: `r=10`, so a `6 x 10` matrix cannot have full column rank and cannot
-  meet the stated MDS schedule requirement.
+- `k=4`: `r=10`, so a `6 x 10` matrix cannot have full column rank. It can
+  nevertheless have full row rank and be superregular.
 
 For the first two cases, the implementation derives coefficients from a
 Cauchy matrix:
@@ -161,16 +162,16 @@ k=3 (6 x 6):
  14   9   4  10   8   3
 ```
 
-An automated test independently computes determinants by the permutation
-expansion and checks all square minors: **83 minors** for `k=2` and **923
-minors** for `k=3`, with no zero determinants. The columns are ordered as
-diagonal terms first, then cross terms in lexicographic order.
+An automated test independently computes determinants by permutation expansion
+and checks all square minors: **83 minors** for `k=2`, **923 minors** for
+`k=3`, and **8007 minors** for `k=4`, with no zero determinants. The columns
+are ordered as diagonal terms first, then cross terms in lexicographic order.
 
-These are a valid educational MDS schedule for these matrix dimensions, not
-official MAYO coefficients and not a claim that the remaining MAYO protocol
-conditions or parameter-set security requirements are satisfied. `k=4` has
-`coefficients=None` and no whipping terms; it is only labeled as an
-educational UOV-derived mode. No `k=4` signer is implemented.
+These are valid educational MDS/superregular schedules for their dimensions,
+not official MAYO coefficients and not a claim that the remaining MAYO protocol
+conditions or parameter-set security requirements are satisfied. `k=4` is
+now implemented as a custom Cauchy-whipped educational mode with a `6 x 16`
+signing system. See [K4_MATHEMATICAL_FEASIBILITY.md](K4_MATHEMATICAL_FEASIBILITY.md).
 
 ## Reproducible tests and secure defaults
 
@@ -189,12 +190,12 @@ adapter suitable for production.
 
 1. Rejected nonzero unused nibble padding on decode.
 2. Corrected coefficient/augmented rank reporting for inconsistent systems.
-3. Ensured consistent underdetermined `k=2,3`-shaped systems return a valid
+3. Ensured consistent underdetermined `k=2,3,4`-shaped systems return a valid
    free-zero solution instead of being treated as failures.
 4. Replaced scalar, unvalidated whipping placeholders with exact educational
-   `m x r` Cauchy matrices for `k=2,3`.
-5. Removed fabricated `k=4` whipping coefficients; `10>6` leaves no valid
-   full-column MDS schedule.
+   `m x r` Cauchy matrices for `k=2,3,4`.
+5. Kept `k=4` explicit: a `6 x 10` superregular schedule is used only with the
+   custom educational `6 x 16` affine system.
 6. Corrected `evaluate_public_on_oil`, which previously evaluated `(0,x)`
    rather than the secret subspace point `(O*x,x)`.
 7. Replaced the ignored generic RNG argument with an explicit optional source;
@@ -226,8 +227,8 @@ and RNG default-path checks.
 - The toy key representation has no general coordinate transform, and no
   cryptographic security or concealment claim is made.
 - The exact Python 3.13.2 runtime was not independently confirmed in this audit.
-- `k=4` is not a MAYO-style configuration for `m=6`; its label is not a
-  complete alternate UOV signing implementation.
+- `k=4` is not an official MAYO parameter set. It is a custom educational
+  Cauchy-whipped extension with no security claim.
 
 ## Reference
 
@@ -241,8 +242,9 @@ verifier were added in `scheme.py` and `verification.py`. They use the
 domain-separated SHAKE transcript, Cauchy-whipped equation, and affine oil
 system described in [SIGNING_AND_VERIFICATION.md](SIGNING_AND_VERIFICATION.md).
 This follow-up does not change the audit's conclusion: the implementation is
-not official MAYO, and `k=4` remains unsupported for signing at `m=6`.
+not official MAYO. `k=4` is implemented only as the documented custom
+educational mode.
 
-The post-audit end-to-end tests cover `k=2,3`, malformed/tampered signatures,
+The post-audit end-to-end tests cover `k=2,3,4`, malformed/tampered signatures,
 wrong keys, retry handling, and an independent relation evaluator. The current
 complete suite result is maintained in [PROGRESS.md](PROGRESS.md).

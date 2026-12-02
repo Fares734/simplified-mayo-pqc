@@ -2,9 +2,9 @@
 
 ## Scope and reproducibility
 
-This benchmark compares only the supported educational configurations
-`k=2` and `k=3`. It excludes `k=4`, for which signing is unsupported. It is
-not a comparison with official MAYO or any other cryptographic implementation.
+This benchmark compares the supported educational configurations
+`k=2`, `k=3`, and `k=4`. It is not a comparison with official MAYO or any
+other cryptographic implementation.
 
 From the activated project virtual environment, run:
 
@@ -28,7 +28,7 @@ files contain no key values or secret material.
 - A fixed 41-byte message is used for every sample.
 - One unrecorded warm-up is performed for each configuration.
 - There are 20 recorded samples per configuration in the reported run.
-- The order alternates by iteration (`k=2,3`, then `k=3,2`) to reduce simple
+- The order alternates by iteration (`k=2,3,4`, then `k=4,3,2`) to reduce simple
   order bias.
 - Each sample independently generates a keypair with the default
   `secrets`-backed randomness. Key generation, signing, and verification are
@@ -56,8 +56,9 @@ or Python object memory:
   in the oil matrix; `500` nibbles = **250 bytes**.
 - These values do not vary with `k`, because `k` changes signing and
   signature dimensions, not the educational key representation.
-- Signature size is the actual encoded byte length: 34 bytes for `k=2` and
-  40 bytes for `k=3`, including the fixed header and 16-byte salt.
+- Signature size is the actual encoded byte length: 34 bytes for `k=2`,
+  40 bytes for `k=3`, and 46 bytes for `k=4`, including the fixed header and
+  16-byte salt.
 
 No Python object overhead, memory allocator overhead, key framing, or
 hypothetical transport format is included in the key figures.

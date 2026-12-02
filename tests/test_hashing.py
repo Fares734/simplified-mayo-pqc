@@ -21,7 +21,7 @@ def test_message_digest_has_length_separated_domain() -> None:
     assert message_digest(b"") != message_digest(b"\x00")
 
 
-@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("k", [2, 3, 4])
 def test_challenge_shape_and_transcript(k: int) -> None:
     digest = bytes(range(DIGEST_BYTES))
     salt = bytes(range(SALT_BYTES))
@@ -54,4 +54,4 @@ def test_challenge_rejects_bad_transcripts_and_k() -> None:
     with pytest.raises(ValueError):
         derive_challenge(bytes(DIGEST_BYTES), b"short", 2)
     with pytest.raises(ValueError):
-        derive_challenge(bytes(DIGEST_BYTES), bytes(SALT_BYTES), 4)
+        derive_challenge(bytes(DIGEST_BYTES), bytes(SALT_BYTES), 5)

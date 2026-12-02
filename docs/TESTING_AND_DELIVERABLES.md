@@ -74,8 +74,8 @@ Test, for `k=2` and `k=3`, using the educational Cauchy-whipped mechanism:
 - reproducible signing in seeded demo mode;
 - no secret coefficients are serialized in public keys.
 
-`k=4` has no signer/verifier in the current `m=6` construction; test that
-signing explicitly raises an unsupported-configuration error.
+`k=4` is tested as a custom educational Cauchy-whipped signer/verifier.
+Invalid values such as `k=5` raise an explicit unsupported-configuration error.
 
 ## Property and fuzz testing
 
@@ -93,7 +93,7 @@ deterministic seed and repetition controls.
 
 ## Integration tests
 
-The integration suite runs an end-to-end Alice/Bob/Eve demo for `k=2,3` and
+The integration suite runs an end-to-end Alice/Bob/Eve demo for `k=2,3,4` and
 asserts:
 
 1. Alice's key pair is consistent.
@@ -139,10 +139,10 @@ Before benchmarking liboqs:
 
 ## Current foundation status
 
-The original foundation audit covered Milestones 1-5. The follow-up
-educational `k=2,3` signing and verification are implemented, including
-message hashing and custom signature serialization. For `m=6`, `k=4` has no
-MAYO-style whipping schedule and signing is unsupported.
+The original foundation audit covered Milestones 1-5. Follow-up educational
+`k=2,3,4` signing and verification are implemented, including message hashing
+and custom signature serialization. `k=4` uses an explicitly custom `6 x 10`
+Cauchy schedule and `6 x 16` oil system; it is not official MAYO.
 
 ## Expected deliverables
 
